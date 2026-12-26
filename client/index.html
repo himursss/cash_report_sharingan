@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cash Report | Sharingan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOGIN
+══════════════════════════════════════════ -->
+<div id="login-screen" class="screen active">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="brand-icon">₸</div>
+      <h1>Cash Report</h1>
+      <span>Sharingan</span>
+    </div>
+    <form id="login-form" class="card login-card">
+      <div class="field">
+        <label>Логин</label>
+        <input type="text" id="username" placeholder="gulnaz / anel / beka" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="remember-me">
+        <span class="checkbox-custom"></span>
+        <span>Запомнить меня</span>
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Войти</button>
+      <p id="login-error" class="form-error"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FIRST LOGIN
+══════════════════════════════════════════ -->
+<div id="first-login-screen" class="screen">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="brand-icon">🔑</div>
+      <h1>Первый вход</h1>
+      <span>Установи свой пароль</span>
+    </div>
+    <form id="set-password-form" class="card login-card">
+      <div class="field">
+        <label>Новый пароль</label>
+        <input type="password" id="new-password" placeholder="Минимум 4 символа">
+      </div>
+      <div class="field">
+        <label>Подтвердить пароль</label>
+        <input type="password" id="confirm-password" placeholder="Повтори пароль">
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="remember-me-first">
+        <span class="checkbox-custom"></span>
+        <span>Запомнить на этом устройстве</span>
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Сохранить</button>
+      <p id="set-password-error" class="form-error"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     OPERATOR
+══════════════════════════════════════════ -->
+<div id="operator-screen" class="screen">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="topbar-logo">₸</span>
+      <span>Cash Report</span>
+      <span class="topbar-sep">|</span>
+      <span class="topbar-club">Sharingan</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-user" id="user-name"></span>
+      <button id="logout-btn" class="btn btn-ghost btn-sm">Выйти</button>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="tab-report">💰 Касса</button>
+    <button class="tab-btn" data-tab="tab-goods">📦 Товары</button>
+    <button class="tab-btn" data-tab="tab-history">📋 История</button>
+  </div>
+
+  <main class="tab-content">
+
+    <!-- ── TAB: КАССА ── -->
+    <div id="tab-report" class="tab-pane active">
+      <div class="card report-card-wrap">
+        <div class="card-head">
+          <h2>Новый отчёт</h2>
+          <span class="card-hint">Заполни данные смены</span>
+        </div>
+        <form id="report-form">
+          <div class="fields-row">
+            <div class="field">
+              <label>Тип смены</label>
+              <div class="select-wrap">
+                <select id="shift-type">
+                  <option value="день">☀️ День</option>
+                  <option value="ночь">🌙 Ночь</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Дата</label>
+              <input type="date" id="shift-date">
+            </div>
+          </div>
+          <div class="fields-row">
+            <div class="field">
+              <label>Начало смены</label>
+              <input type="time" id="shift-start" value="08:00">
+            </div>
+            <div class="field">
+              <label>Конец смены</label>
+              <input type="time" id="shift-end" value="20:00">
+            </div>
+          </div>
+          <div class="money-grid">
+            <div class="field">
+              <label>Общая касса</label>
+              <div class="input-money">
+                <input type="number" id="total-cash" placeholder="0" min="0">
+                <span>₸</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>QR-оплата</label>
+              <div class="input-money">
+                <input type="number" id="qr-payment" placeholder="0" min="0">
+                <span>₸</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>Наличные</label>
+              <div class="input-money">
+                <input type="number" id="cash-payment" placeholder="0" min="0">
+                <span>₸</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live preview -->
+          <div class="calc-preview">
+            <div class="calc-row"><span>Касса</span><span id="prev-total">—</span></div>
+            <div class="calc-row"><span>− QR</span><span id="prev-qr">—</span></div>
+            <div class="calc-row"><span>− Нал</span><span id="prev-cash">—</span></div>
+            <div class="calc-row" id="prev-debts-row" style="display:none"><span>− Долги</span><span id="prev-debts">—</span></div>
+            <div class="calc-row" id="prev-returns-row" style="display:none"><span>− Возвраты</span><span id="prev-returns">—</span></div>
+            <div class="calc-divider"></div>
+            <div class="calc-row calc-result-row"><span>Остаток</span><span id="prev-result" class="calc-result-val">—</span></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-block-head">
+              <span>Долги</span>
+              <button type="button" class="btn btn-ghost btn-xs" id="add-debt-btn">+ Добавить</button>
+            </div>
+            <div id="debts-container"></div>
+          </div>
+          <div class="section-block">
+            <div class="section-block-head">
+              <span>Возвраты / Компенсации</span>
+              <button type="button" class="btn btn-ghost btn-xs" id="add-return-btn">+ Добавить</button>
+            </div>
+            <div id="returns-container"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">Отправить отчёт</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── TAB: ТОВАРЫ ── -->
+    <div id="tab-goods" class="tab-pane">
+      <div class="card">
+        <div class="card-head">
+          <h2>Остатки товаров</h2>
+          <span class="card-hint" id="goods-prev-info"></span>
+        </div>
+
+        <!-- Prev snapshot diff hint -->
+        <div id="goods-diff-banner" class="diff-banner hidden">
+          <span id="goods-diff-text"></span>
+        </div>
+
+        <div id="goods-form-wrap">
+          <!-- категории рендерятся сюда -->
+        </div>
+
+        <div class="goods-actions">
+          <button id="save-goods-btn" class="btn btn-primary btn-lg">Сохранить остатки смены</button>
+          <span class="goods-save-note">Остатки привяжутся к последнему отчёту кассы</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: ИСТОРИЯ ── -->
+    <div id="tab-history" class="tab-pane">
+      <div class="card">
+        <div class="card-head">
+          <h2>История отчётов</h2>
+          <span class="card-hint" id="history-count"></span>
+        </div>
+        <div id="reports-list" class="report-list"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ADMIN
+══════════════════════════════════════════ -->
+<div id="admin-screen" class="screen">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="topbar-logo">🛡</span>
+      <span>Admin</span>
+      <span class="topbar-sep">|</span>
+      <span class="topbar-club">Sharingan</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-user" id="admin-name"></span>
+      <button id="admin-logout-btn" class="btn btn-ghost btn-sm">Выйти</button>
+    </div>
+  </header>
+
+  <!-- Admin tabs -->
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="atab-reports">📊 Отчёты</button>
+    <button class="tab-btn" data-tab="atab-users">👥 Операторы</button>
+    <button class="tab-btn" data-tab="atab-products">📦 Товары</button>
+  </div>
+
+  <main class="tab-content">
+
+    <!-- ── ATAB: ОТЧЁТЫ ── -->
+    <div id="atab-reports" class="tab-pane active">
+      <div class="card">
+        <div class="card-head">
+          <h2>Все отчёты</h2>
+          <div class="admin-filters">
+            <input type="text" id="filter-operator" placeholder="Оператор..." class="filter-input">
+            <select id="filter-result" class="filter-select">
+              <option value="">Все</option>
+              <option value="Ровно">Ровно</option>
+              <option value="Излишек">Излишек</option>
+              <option value="Недостача">Недостача</option>
+            </select>
+          </div>
+        </div>
+        <div id="admin-reports-list" class="report-list"></div>
+      </div>
+    </div>
+
+    <!-- ── ATAB: ОПЕРАТОРЫ ── -->
+    <div id="atab-users" class="tab-pane">
+      <div class="card">
+        <div class="card-head"><h2>Управление операторами</h2></div>
+        <form id="add-user-form" class="add-user-row">
+          <input type="text" id="new-username" placeholder="Имя нового оператора">
+          <button type="submit" class="btn btn-primary">Добавить</button>
+        </form>
+        <div id="users-list"></div>
+      </div>
+    </div>
+
+    <!-- ── ATAB: ТОВАРЫ ── -->
+    <div id="atab-products" class="tab-pane">
+      <div class="card">
+        <div class="card-head">
+          <h2>Каталог товаров</h2>
+          <button class="btn btn-primary btn-sm" id="show-add-product-btn">+ Добавить</button>
+        </div>
+
+        <!-- Add form -->
+        <div id="add-product-form-wrap" class="add-product-form hidden">
+          <div class="fields-row">
+            <div class="field">
+              <label>Название</label>
+              <input type="text" id="new-product-name" placeholder="Название товара">
+            </div>
+            <div class="field">
+              <label>Единица (необязательно)</label>
+              <input type="text" id="new-product-unit" placeholder="0.5L, 30г...">
+            </div>
+          </div>
+          <div class="field">
+            <label>Категория</label>
+            <div class="select-wrap">
+              <select id="new-product-category">
+                <option value="БАР">БАР</option>
+                <option value="Шоколад">Шоколад</option>
+                <option value="Сэндвичи">Сэндвичи</option>
+                <option value="Другое">Другое</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:.5rem">
+            <button class="btn btn-primary" id="save-product-btn">Сохранить</button>
+            <button class="btn btn-ghost" id="cancel-product-btn">Отмена</button>
+          </div>
+        </div>
+
+        <div id="admin-products-list"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════
+     RESULT MODAL
+══════════════════════════════════════════ -->
+<div id="result-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-meme" id="modal-meme"></div>
+    <div class="modal-status" id="modal-status"></div>
+    <div class="modal-amount" id="modal-amount"></div>
+    <div class="modal-breakdown" id="modal-breakdown"></div>
+    <div style="display:flex;gap:.6rem;margin-bottom:.6rem">
+      <button class="btn btn-primary btn-full" id="copy-report-btn" onclick="copyReportText()">📋 Скопировать отчёт</button>
+    </div>
+    <button class="btn btn-ghost btn-full" id="close-result-btn">Закрыть</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     GOODS DETAIL MODAL
+══════════════════════════════════════════ -->
+<div id="goods-modal" class="modal-overlay hidden">
+  <div class="modal-box modal-box-wide">
+    <div class="modal-box-head">
+      <h3 id="goods-modal-title">Товары смены</h3>
+      <button class="btn btn-ghost btn-sm" id="close-goods-modal">✕</button>
+    </div>
+    <div id="goods-modal-body" class="goods-modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
